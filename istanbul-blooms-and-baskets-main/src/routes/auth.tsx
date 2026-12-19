@@ -115,7 +115,16 @@ function AuthPage() {
     setBusy(true);
     const { error: err } = await supabase.auth.signInWithPassword({ email: parsedEmail.data, password: parsedPassword.data });
     setBusy(false);
-    if (err) return setError(translateAuthError(err.message));
+    if (err) {
+      if (import.meta.env.DEV) {
+        console.debug("[auth.signInWithPassword]", {
+          message: err.message,
+          status: err.status,
+          code: err.code,
+        });
+      }
+      return setError(translateAuthError(err.message));
+    }
     toast.success("Giriş yapıldı. Hoş geldiniz!");
   };
 

@@ -12,7 +12,7 @@ import { discountPercent } from "@/lib/pricing";
 import { categoryFallbackImage } from "@/lib/image-fallbacks";
 import { supabase } from "@/integrations/supabase/client";
 
-const customHeroImage ="public/images/banner-delivery.jpg";
+const customHeroImage ="/images/banner-delivery.jpg";
 const couponImage = "/images/Zarif%20K%C4%B1rm%C4%B1z%C4%B1%20Kurdeleli%20Hediye%20Kuponu.png";
 const deliveryImage = "/images/Kap%C4%B1da%20Sevgiyle%20Haz%C4%B1rlanm%C4%B1%C5%9F%20Hediye%20Sepeti.png";
 
