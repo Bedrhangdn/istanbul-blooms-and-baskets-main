@@ -106,6 +106,12 @@ export function SiteFooter() {
             <li><Link to="/hesabim" className="transition-colors hover:text-gold">Hesabım</Link></li>
             <li><Link to="/favoriler" className="transition-colors hover:text-gold">Favorilerim</Link></li>
             <li><Link to="/sepet" className="transition-colors hover:text-gold">Alışveriş Sepeti</Link></li>
+            <li><Link to="/mesafeli-satis-sozlesmesi" className="transition-colors hover:text-gold">Mesafeli Satış Sözleşmesi</Link></li>
+            <li><Link to="/on-bilgilendirme-formu" className="transition-colors hover:text-gold">Ön Bilgilendirme Formu</Link></li>
+            <li><Link to="/iade-ve-iptal-kosullari" className="transition-colors hover:text-gold">İade ve İptal Koşulları</Link></li>
+            <li><Link to="/kvkk-aydinlatma-metni" className="transition-colors hover:text-gold">KVKK Aydınlatma Metni</Link></li>
+            <li><Link to="/gizlilik-politikasi" className="transition-colors hover:text-gold">Gizlilik Politikası</Link></li>
+            <li><Link to="/cerez-politikasi" className="transition-colors hover:text-gold">Çerez Politikası</Link></li>
           </ul>
         </div>
 

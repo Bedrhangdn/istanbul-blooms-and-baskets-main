@@ -66,6 +66,7 @@ function CheckoutPage() {
   const [payment, setPayment] = useState<PaymentMethod>("bank_transfer");
   const [busy, setBusy] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [legalAccepted, setLegalAccepted] = useState(false);
 
   useEffect(() => {
     const first = addresses.data?.[0];
@@ -88,6 +89,7 @@ function CheckoutPage() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setFormError(null);
+    if (!legalAccepted) return setFormError("Siparişi tamamlamak için Mesafeli Satış Sözleşmesi ve Ön Bilgilendirme Formu'nu kabul etmelisiniz.");
     if (!isPaymentMethodAvailable(payment)) return setFormError("Seçtiğiniz ödeme yöntemi şu anda kullanılamıyor.");
     if (deliveryDate && deliveryDate < todayInIstanbul()) return setFormError("Teslimat tarihi geçmiş bir gün olamaz.");
 
@@ -221,8 +223,12 @@ function CheckoutPage() {
           </ul>
           <TotalsList totals={totals} couponCode={couponValid ? coupon : null} />
           {hasStockIssue && <p className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive">Sepetinizdeki bazı ürünlerin stoğu yetersiz. Lütfen <Link to="/sepet" className="font-semibold underline">sepetinizi güncelleyin</Link>.</p>}
+          <label className="flex items-start gap-3 text-sm leading-6 text-muted-foreground">
+            <Checkbox checked={legalAccepted} onCheckedChange={(value) => setLegalAccepted(value === true)} className="mt-1" />
+            <span><Link to="/mesafeli-satis-sozlesmesi" target="_blank" className="font-medium text-primary underline">Mesafeli Satış Sözleşmesi</Link> ve <Link to="/on-bilgilendirme-formu" target="_blank" className="font-medium text-primary underline">Ön Bilgilendirme Formu</Link>'nu okudum, onaylıyorum.</span>
+          </label>
           {formError && <p role="alert" className="rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive">{formError}</p>}
-          <Button type="submit" size="lg" className="w-full" disabled={busy || hasStockIssue}>
+          <Button type="submit" size="lg" className="w-full" disabled={busy || hasStockIssue || !legalAccepted}>
             <Lock /> {busy ? "Siparişiniz oluşturuluyor…" : "Siparişi Onayla"}
           </Button>
           <p className="text-center text-xs text-muted-foreground">Tutarlar siparişiniz onaylanırken güncel fiyatlar üzerinden yeniden hesaplanır.</p>

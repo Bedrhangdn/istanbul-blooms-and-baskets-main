@@ -12,9 +12,15 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CerezPolitikasiRouteImport } from './routes/cerez-politikasi'
 import { Route as FavorilerRouteImport } from './routes/favoriler'
+import { Route as GizlilikPolitikasiRouteImport } from './routes/gizlilik-politikasi'
 import { Route as HakkimizdaRouteImport } from './routes/hakkimizda'
+import { Route as IadeVeIptalKosullariRouteImport } from './routes/iade-ve-iptal-kosullari'
 import { Route as IletisimRouteImport } from './routes/iletisim'
+import { Route as KvkkAydinlatmaMetniRouteImport } from './routes/kvkk-aydinlatma-metni'
+import { Route as MesafeliSatisSozlesmesiRouteImport } from './routes/mesafeli-satis-sozlesmesi'
+import { Route as OnBilgilendirmeFormuRouteImport } from './routes/on-bilgilendirme-formu'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SepetRouteImport } from './routes/sepet'
 import { Route as SiparisTakibiRouteImport } from './routes/siparis-takibi'
@@ -48,9 +54,19 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CerezPolitikasiRoute = CerezPolitikasiRouteImport.update({
+  id: '/cerez-politikasi',
+  path: '/cerez-politikasi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FavorilerRoute = FavorilerRouteImport.update({
   id: '/favoriler',
   path: '/favoriler',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GizlilikPolitikasiRoute = GizlilikPolitikasiRouteImport.update({
+  id: '/gizlilik-politikasi',
+  path: '/gizlilik-politikasi',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HakkimizdaRoute = HakkimizdaRouteImport.update({
@@ -58,9 +74,29 @@ const HakkimizdaRoute = HakkimizdaRouteImport.update({
   path: '/hakkimizda',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IadeVeIptalKosullariRoute = IadeVeIptalKosullariRouteImport.update({
+  id: '/iade-ve-iptal-kosullari',
+  path: '/iade-ve-iptal-kosullari',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IletisimRoute = IletisimRouteImport.update({
   id: '/iletisim',
   path: '/iletisim',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KvkkAydinlatmaMetniRoute = KvkkAydinlatmaMetniRouteImport.update({
+  id: '/kvkk-aydinlatma-metni',
+  path: '/kvkk-aydinlatma-metni',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MesafeliSatisSozlesmesiRoute = MesafeliSatisSozlesmesiRouteImport.update({
+  id: '/mesafeli-satis-sozlesmesi',
+  path: '/mesafeli-satis-sozlesmesi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OnBilgilendirmeFormuRoute = OnBilgilendirmeFormuRouteImport.update({
+  id: '/on-bilgilendirme-formu',
+  path: '/on-bilgilendirme-formu',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
@@ -164,9 +200,15 @@ const ApiPublicProductImageSplatRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/cerez-politikasi': typeof CerezPolitikasiRoute
   '/favoriler': typeof FavorilerRoute
+  '/gizlilik-politikasi': typeof GizlilikPolitikasiRoute
   '/hakkimizda': typeof HakkimizdaRoute
+  '/iade-ve-iptal-kosullari': typeof IadeVeIptalKosullariRoute
   '/iletisim': typeof IletisimRoute
+  '/kvkk-aydinlatma-metni': typeof KvkkAydinlatmaMetniRoute
+  '/mesafeli-satis-sozlesmesi': typeof MesafeliSatisSozlesmesiRoute
+  '/on-bilgilendirme-formu': typeof OnBilgilendirmeFormuRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sepet': typeof SepetRoute
   '/siparis-takibi': typeof SiparisTakibiRoute
@@ -189,9 +231,15 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/cerez-politikasi': typeof CerezPolitikasiRoute
   '/favoriler': typeof FavorilerRoute
+  '/gizlilik-politikasi': typeof GizlilikPolitikasiRoute
   '/hakkimizda': typeof HakkimizdaRoute
+  '/iade-ve-iptal-kosullari': typeof IadeVeIptalKosullariRoute
   '/iletisim': typeof IletisimRoute
+  '/kvkk-aydinlatma-metni': typeof KvkkAydinlatmaMetniRoute
+  '/mesafeli-satis-sozlesmesi': typeof MesafeliSatisSozlesmesiRoute
+  '/on-bilgilendirme-formu': typeof OnBilgilendirmeFormuRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sepet': typeof SepetRoute
   '/siparis-takibi': typeof SiparisTakibiRoute
@@ -215,9 +263,15 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/cerez-politikasi': typeof CerezPolitikasiRoute
   '/favoriler': typeof FavorilerRoute
+  '/gizlilik-politikasi': typeof GizlilikPolitikasiRoute
   '/hakkimizda': typeof HakkimizdaRoute
+  '/iade-ve-iptal-kosullari': typeof IadeVeIptalKosullariRoute
   '/iletisim': typeof IletisimRoute
+  '/kvkk-aydinlatma-metni': typeof KvkkAydinlatmaMetniRoute
+  '/mesafeli-satis-sozlesmesi': typeof MesafeliSatisSozlesmesiRoute
+  '/on-bilgilendirme-formu': typeof OnBilgilendirmeFormuRoute
   '/reset-password': typeof ResetPasswordRoute
   '/sepet': typeof SepetRoute
   '/siparis-takibi': typeof SiparisTakibiRoute
@@ -242,9 +296,15 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/cerez-politikasi'
     | '/favoriler'
+    | '/gizlilik-politikasi'
     | '/hakkimizda'
+    | '/iade-ve-iptal-kosullari'
     | '/iletisim'
+    | '/kvkk-aydinlatma-metni'
+    | '/mesafeli-satis-sozlesmesi'
+    | '/on-bilgilendirme-formu'
     | '/reset-password'
     | '/sepet'
     | '/siparis-takibi'
@@ -267,9 +327,15 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/cerez-politikasi'
     | '/favoriler'
+    | '/gizlilik-politikasi'
     | '/hakkimizda'
+    | '/iade-ve-iptal-kosullari'
     | '/iletisim'
+    | '/kvkk-aydinlatma-metni'
+    | '/mesafeli-satis-sozlesmesi'
+    | '/on-bilgilendirme-formu'
     | '/reset-password'
     | '/sepet'
     | '/siparis-takibi'
@@ -292,9 +358,15 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/cerez-politikasi'
     | '/favoriler'
+    | '/gizlilik-politikasi'
     | '/hakkimizda'
+    | '/iade-ve-iptal-kosullari'
     | '/iletisim'
+    | '/kvkk-aydinlatma-metni'
+    | '/mesafeli-satis-sozlesmesi'
+    | '/on-bilgilendirme-formu'
     | '/reset-password'
     | '/sepet'
     | '/siparis-takibi'
@@ -319,9 +391,15 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  CerezPolitikasiRoute: typeof CerezPolitikasiRoute
   FavorilerRoute: typeof FavorilerRoute
+  GizlilikPolitikasiRoute: typeof GizlilikPolitikasiRoute
   HakkimizdaRoute: typeof HakkimizdaRoute
+  IadeVeIptalKosullariRoute: typeof IadeVeIptalKosullariRoute
   IletisimRoute: typeof IletisimRoute
+  KvkkAydinlatmaMetniRoute: typeof KvkkAydinlatmaMetniRoute
+  MesafeliSatisSozlesmesiRoute: typeof MesafeliSatisSozlesmesiRoute
+  OnBilgilendirmeFormuRoute: typeof OnBilgilendirmeFormuRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   SepetRoute: typeof SepetRoute
   SiparisTakibiRoute: typeof SiparisTakibiRoute
@@ -354,11 +432,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cerez-politikasi': {
+      id: '/cerez-politikasi'
+      path: '/cerez-politikasi'
+      fullPath: '/cerez-politikasi'
+      preLoaderRoute: typeof CerezPolitikasiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/favoriler': {
       id: '/favoriler'
       path: '/favoriler'
       fullPath: '/favoriler'
       preLoaderRoute: typeof FavorilerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gizlilik-politikasi': {
+      id: '/gizlilik-politikasi'
+      path: '/gizlilik-politikasi'
+      fullPath: '/gizlilik-politikasi'
+      preLoaderRoute: typeof GizlilikPolitikasiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hakkimizda': {
@@ -368,11 +460,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HakkimizdaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/iade-ve-iptal-kosullari': {
+      id: '/iade-ve-iptal-kosullari'
+      path: '/iade-ve-iptal-kosullari'
+      fullPath: '/iade-ve-iptal-kosullari'
+      preLoaderRoute: typeof IadeVeIptalKosullariRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/iletisim': {
       id: '/iletisim'
       path: '/iletisim'
       fullPath: '/iletisim'
       preLoaderRoute: typeof IletisimRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kvkk-aydinlatma-metni': {
+      id: '/kvkk-aydinlatma-metni'
+      path: '/kvkk-aydinlatma-metni'
+      fullPath: '/kvkk-aydinlatma-metni'
+      preLoaderRoute: typeof KvkkAydinlatmaMetniRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mesafeli-satis-sozlesmesi': {
+      id: '/mesafeli-satis-sozlesmesi'
+      path: '/mesafeli-satis-sozlesmesi'
+      fullPath: '/mesafeli-satis-sozlesmesi'
+      preLoaderRoute: typeof MesafeliSatisSozlesmesiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/on-bilgilendirme-formu': {
+      id: '/on-bilgilendirme-formu'
+      path: '/on-bilgilendirme-formu'
+      fullPath: '/on-bilgilendirme-formu'
+      preLoaderRoute: typeof OnBilgilendirmeFormuRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/reset-password': {
@@ -548,9 +668,15 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  CerezPolitikasiRoute: CerezPolitikasiRoute,
   FavorilerRoute: FavorilerRoute,
+  GizlilikPolitikasiRoute: GizlilikPolitikasiRoute,
   HakkimizdaRoute: HakkimizdaRoute,
+  IadeVeIptalKosullariRoute: IadeVeIptalKosullariRoute,
   IletisimRoute: IletisimRoute,
+  KvkkAydinlatmaMetniRoute: KvkkAydinlatmaMetniRoute,
+  MesafeliSatisSozlesmesiRoute: MesafeliSatisSozlesmesiRoute,
+  OnBilgilendirmeFormuRoute: OnBilgilendirmeFormuRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   SepetRoute: SepetRoute,
   SiparisTakibiRoute: SiparisTakibiRoute,
