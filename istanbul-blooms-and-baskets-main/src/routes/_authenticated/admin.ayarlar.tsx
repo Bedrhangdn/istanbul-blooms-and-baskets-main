@@ -11,7 +11,7 @@ export const Route = createFileRoute("/_authenticated/admin/ayarlar")({
   component: AdminSettings,
 });
 
-const EMPTY = { store_name: "Rosechocolate", phone: "", email: "", address: "", instagram_url: "", facebook_url: "", whatsapp: "", shipping_fee: "", free_shipping_threshold: "", bank_name: "", bank_account_holder: "", bank_iban: "" };
+const EMPTY = { store_name: "Rosechocolate", legal_business_name: "", tax_office: "", tax_number: "", returns_email: "", kvkk_contact: "", phone: "", email: "", address: "", instagram_url: "", facebook_url: "", whatsapp: "", shipping_fee: "", free_shipping_threshold: "", bank_name: "", bank_account_holder: "", bank_iban: "" };
 type Form = typeof EMPTY;
 
 const isUrl = (v: string) => v === "" || /^https:\/\/\S+$/.test(v);
@@ -32,7 +32,7 @@ function AdminSettings() {
   useEffect(() => {
     const d = query.data;
     if (!d) return;
-    setForm({ store_name: d.store_name.trim() || "Rosechocolate", phone: d.phone, email: d.email, address: d.address, instagram_url: d.instagram_url, facebook_url: d.facebook_url, whatsapp: d.whatsapp, shipping_fee: String(d.shipping_fee), free_shipping_threshold: String(d.free_shipping_threshold), bank_name: d.bank_name, bank_account_holder: d.bank_account_holder, bank_iban: d.bank_iban });
+    setForm({ store_name: d.store_name.trim() || "Rosechocolate", legal_business_name: d.legal_business_name, tax_office: d.tax_office, tax_number: d.tax_number, returns_email: d.returns_email, kvkk_contact: d.kvkk_contact, phone: d.phone, email: d.email, address: d.address, instagram_url: d.instagram_url, facebook_url: d.facebook_url, whatsapp: d.whatsapp, shipping_fee: String(d.shipping_fee), free_shipping_threshold: String(d.free_shipping_threshold), bank_name: d.bank_name, bank_account_holder: d.bank_account_holder, bank_iban: d.bank_iban });
   }, [query.data]);
 
   const save = useMutation({
@@ -41,6 +41,11 @@ function AdminSettings() {
         .from("store_settings")
         .update({
           store_name: form.store_name.trim(),
+          legal_business_name: form.legal_business_name.trim(),
+          tax_office: form.tax_office.trim(),
+          tax_number: form.tax_number.trim(),
+          returns_email: form.returns_email.trim(),
+          kvkk_contact: form.kvkk_contact.trim(),
           phone: form.phone.trim(),
           email: form.email.trim(),
           address: form.address.trim(),
@@ -69,6 +74,7 @@ function AdminSettings() {
     const threshold = Number(form.free_shipping_threshold.replace(",", "."));
     if (!Number.isFinite(fee) || fee < 0 || !Number.isFinite(threshold) || threshold < 0) return setError("Teslimat ücreti ve ücretsiz teslimat sınırı için geçerli tutarlar girin.");
     if (form.email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.trim())) return setError("Geçerli bir e-posta adresi girin.");
+    if (form.returns_email.trim() && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.returns_email.trim())) return setError("Geçerli bir iade bildirim e-postası girin.");
     if (!isUrl(form.instagram_url.trim()) || !isUrl(form.facebook_url.trim())) return setError("Sosyal medya bağlantıları https:// ile başlamalıdır.");
     setError(null);
     save.mutate();
@@ -96,6 +102,14 @@ function AdminSettings() {
           {field("address", "İşletme Adresi", { className: "sm:col-span-2" })}
           {field("instagram_url", "Instagram Bağlantısı", { placeholder: "https://www.instagram.com/rosechocolate.tr/" })}
           {field("facebook_url", "Facebook Bağlantısı", { placeholder: "https://facebook.com/…" })}
+        </AdminCard>
+        <AdminCard className="grid gap-4 p-6 sm:grid-cols-2">
+          <h2 className="text-xl font-semibold sm:col-span-2">İşletme Bilgileri</h2>
+          {field("legal_business_name", "Ticari Unvan", { hint: "Yasal metinlerde ve sözleşmelerde gösterilir" })}
+          {field("tax_office", "Vergi Dairesi")}
+          {field("tax_number", "Vergi Numarası")}
+          {field("returns_email", "İade Bildirim E-postası", { hint: "İade ve ayıplı ürün bildirimleri için gösterilir" })}
+          {field("kvkk_contact", "KVKK İletişim Bilgileri", { className: "sm:col-span-2", hint: "E-posta, posta adresi veya başvuru yöntemi yazılabilir" })}
         </AdminCard>
         <AdminCard className="grid gap-4 p-6 sm:grid-cols-2">
           <h2 className="text-xl font-semibold sm:col-span-2">Teslimat</h2>

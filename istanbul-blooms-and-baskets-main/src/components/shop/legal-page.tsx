@@ -9,6 +9,18 @@ export function LegalPage({ title, description, sections, settings }: { title: s
   const contact = settings?.email || "[E-posta adresi eklenecek]";
   const phone = settings?.phone || "[Telefon numarası eklenecek]";
   const address = settings?.address || "[İşletme adresi eklenecek]";
+  const businessName = settings?.legal_business_name || "[Ticari unvan eklenecek]";
+  const taxInfo = settings?.tax_office || settings?.tax_number ? [settings.tax_office, settings.tax_number].filter(Boolean).join(" / ") : "[Vergi dairesi / numarası eklenecek]";
+  const returnsEmail = settings?.returns_email || "[İade bildirim e-postası eklenecek]";
+  const kvkkContact = settings?.kvkk_contact || contact;
+  const replacePlaceholders = (value: string) => value
+    .replaceAll("[ticari unvan eklenecek]", businessName)
+    .replaceAll("[adres eklenecek]", address)
+    .replaceAll("[e-posta eklenecek]", contact)
+    .replaceAll("[vergi dairesi / numarası eklenecek]", taxInfo)
+    .replaceAll("[e-posta adresi eklenecek]", returnsEmail)
+    .replaceAll("[KVKK iletişim bilgisi eklenecek]", kvkkContact);
+  const resolvedSections = sections.map((section) => ({ ...section, body: Array.isArray(section.body) ? section.body.map(replacePlaceholders) : replacePlaceholders(section.body) }));
   return (
     <>
       <PageHeader title={title} description={description} />
@@ -21,13 +33,13 @@ export function LegalPage({ title, description, sections, settings }: { title: s
           <section>
             <h2 className="text-xl font-semibold">İşletme bilgileri</h2>
             <dl className="mt-3 grid gap-2 text-sm text-muted-foreground sm:grid-cols-2">
-              <div><dt className="font-medium text-foreground">Ticari unvan</dt><dd>[Ticari unvan eklenecek]</dd></div>
-              <div><dt className="font-medium text-foreground">Vergi bilgileri</dt><dd>[Vergi dairesi / numarası eklenecek]</dd></div>
+              <div><dt className="font-medium text-foreground">Ticari unvan</dt><dd>{businessName}</dd></div>
+              <div><dt className="font-medium text-foreground">Vergi bilgileri</dt><dd>{taxInfo}</dd></div>
               <div><dt className="font-medium text-foreground">Adres</dt><dd>{address}</dd></div>
               <div><dt className="font-medium text-foreground">İletişim</dt><dd>{phone} · {contact}</dd></div>
             </dl>
           </section>
-          {sections.map((section) => (
+          {resolvedSections.map((section) => (
             <section key={section.title}>
               <h2 className="text-xl font-semibold">{section.title}</h2>
               {Array.isArray(section.body) ? <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-muted-foreground">{section.body.map((item) => <li key={item}>{item}</li>)}</ul> : <p className="mt-3 text-sm leading-7 text-muted-foreground">{section.body}</p>}
@@ -61,10 +73,10 @@ export const legalSections = {
     { title: "4. Ücret iadesi", body: "İade onaylanırsa ödeme, kullanılan ödeme yöntemine ve ilgili ödeme kuruluşunun işlem sürelerine göre iade edilir." },
   ] satisfies LegalSection[],
   kvkk: [
-    { title: "1. Veri sorumlusu", body: "Veri sorumlusu bilgileri: [ticari unvan eklenecek], [adres eklenecek], [e-posta eklenecek]. Bu alanlar yayın öncesinde tamamlanmalıdır." },
+    { title: "1. Veri sorumlusu", body: "Veri sorumlusu bilgileri: [ticari unvan eklenecek], [adres eklenecek], [KVKK iletişim bilgisi eklenecek]. Bu alanlar yayın öncesinde tamamlanmalıdır." },
     { title: "2. İşlenen veriler ve amaçlar", body: ["Ad, soyad, telefon, e-posta ve teslimat adresi; siparişin alınması, hazırlanması, teslim edilmesi, müşteri desteği ve yasal yükümlülüklerin yerine getirilmesi amaçlarıyla işlenir.", "Hesap ve oturum verileri, hesabın güvenliğinin sağlanması ve sipariş geçmişinin gösterilmesi için işlenir.", "Pazarlama iletişimi yalnızca gerekli izinler ve ilgili mevzuat çerçevesinde yürütülür." ] },
     { title: "3. Aktarım ve saklama", body: "Veriler; siparişin teslimi, ödeme, barındırma ve teknik hizmetlerin yürütülmesi için gerekli hizmet sağlayıcılara, hukuki şartlar dahilinde aktarılabilir. Veriler amaç için gerekli süre ve yasal saklama süreleri boyunca tutulur." },
-    { title: "4. Haklarınız", body: "KVKK kapsamındaki başvuru ve taleplerinizi [e-posta adresi eklenecek] üzerinden iletebilirsiniz. Başvurular kimlik doğrulama ve yürürlükteki usule göre değerlendirilir." },
+    { title: "4. Haklarınız", body: "KVKK kapsamındaki başvuru ve taleplerinizi [KVKK iletişim bilgisi eklenecek] üzerinden iletebilirsiniz. Başvurular kimlik doğrulama ve yürürlükteki usule göre değerlendirilir." },
   ] satisfies LegalSection[],
   privacy: [
     { title: "1. Kapsam", body: "Bu politika, Rosechocolate web sitesini kullandığınızda toplanan bilgilerin hangi amaçlarla kullanıldığını açıklar." },

@@ -364,9 +364,14 @@ export type Database = {
           free_shipping_threshold: number
           id: number
           instagram_url: string
+          kvkk_contact: string
+          legal_business_name: string
           phone: string
+          returns_email: string
           shipping_fee: number
           store_name: string
+          tax_number: string
+          tax_office: string
           updated_at: string
           whatsapp: string
         }
@@ -381,9 +386,14 @@ export type Database = {
           free_shipping_threshold?: number
           id?: number
           instagram_url?: string
+          kvkk_contact?: string
+          legal_business_name?: string
           phone?: string
+          returns_email?: string
           shipping_fee?: number
           store_name?: string
+          tax_number?: string
+          tax_office?: string
           updated_at?: string
           whatsapp?: string
         }
@@ -397,9 +407,14 @@ export type Database = {
           free_shipping_threshold?: number
           id?: number
           instagram_url?: string
+          kvkk_contact?: string
+          legal_business_name?: string
           phone?: string
+          returns_email?: string
           shipping_fee?: number
           store_name?: string
+          tax_number?: string
+          tax_office?: string
           updated_at?: string
           whatsapp?: string
         }
