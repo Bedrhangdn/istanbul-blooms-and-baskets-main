@@ -106,6 +106,9 @@ export function SiteFooter() {
             <li><Link to="/hesabim" className="transition-colors hover:text-gold">Hesabım</Link></li>
             <li><Link to="/favoriler" className="transition-colors hover:text-gold">Favorilerim</Link></li>
             <li><Link to="/sepet" className="transition-colors hover:text-gold">Alışveriş Sepeti</Link></li>
+          </ul>
+          <h3 className="mb-4 mt-8 font-display text-lg">Yasal Bilgiler</h3>
+          <ul className="space-y-2.5 text-sm text-cocoa-foreground/75">
             <li><Link to="/mesafeli-satis-sozlesmesi" className="transition-colors hover:text-gold">Mesafeli Satış Sözleşmesi</Link></li>
             <li><Link to="/on-bilgilendirme-formu" className="transition-colors hover:text-gold">Ön Bilgilendirme Formu</Link></li>
             <li><Link to="/iade-ve-iptal-kosullari" className="transition-colors hover:text-gold">İade ve İptal Koşulları</Link></li>
