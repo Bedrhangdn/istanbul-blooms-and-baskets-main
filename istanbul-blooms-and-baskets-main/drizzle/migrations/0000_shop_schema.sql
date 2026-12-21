@@ -287,7 +287,8 @@ begin
   if jsonb_array_length(_items) > 100 then raise exception 'Sepetinizde çok fazla ürün var.'; end if;
   if length(trim(coalesce(_recipient_name, ''))) < 3 or length(_recipient_name) > 120 then raise exception 'Lütfen alıcı adını ve soyadını girin.'; end if;
   if length(regexp_replace(coalesce(_recipient_phone, ''), '\D', '', 'g')) < 10 or length(_recipient_phone) > 20 then raise exception 'Lütfen geçerli bir telefon numarası girin.'; end if;
-  if length(trim(coalesce(_city, ''))) < 2 or length(_city) > 60 or length(trim(coalesce(_district, ''))) < 2 or length(_district) > 60 then raise exception 'Lütfen il ve ilçe bilgisini girin.'; end if;
+  if translate(lower(trim(coalesce(_city, ''))), 'ıİ', 'iI') <> 'istanbul' then raise exception 'Yalnızca İstanbul iline teslimat yapılmaktadır.'; end if;
+  if trim(coalesce(_district, '')) not in ('Adalar', 'Arnavutköy', 'Ataşehir', 'Avcılar', 'Bağcılar', 'Bahçelievler', 'Bakırköy', 'Başakşehir', 'Bayrampaşa', 'Beşiktaş', 'Beykoz', 'Beylikdüzü', 'Beyoğlu', 'Büyükçekmece', 'Çatalca', 'Çekmeköy', 'Esenler', 'Esenyurt', 'Eyüpsultan', 'Fatih', 'Gaziosmanpaşa', 'Güngören', 'Kadıköy', 'Kağıthane', 'Kartal', 'Küçükçekmece', 'Maltepe', 'Pendik', 'Sancaktepe', 'Sarıyer', 'Silivri', 'Sultanbeyli', 'Sultangazi', 'Şile', 'Şişli', 'Tuzla', 'Ümraniye', 'Üsküdar', 'Zeytinburnu') then raise exception 'Lütfen İstanbul ilçelerinden birini seçin.'; end if;
   if length(trim(coalesce(_address_line, ''))) < 10 or length(_address_line) > 500 then raise exception 'Lütfen açık adresi eksiksiz girin.'; end if;
   if _delivery_date is not null and _delivery_date < (now() at time zone 'Europe/Istanbul')::date then raise exception 'Teslimat tarihi geçmiş bir gün olamaz.'; end if;
   if length(coalesce(_gift_note, '')) > 500 then raise exception 'Hediye notu en fazla 500 karakter olabilir.'; end if;
